@@ -1,0 +1,131 @@
+/* District Tooltip Styles */
+.district-tooltip {
+  position: fixed;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  min-width: 280px;
+  max-width: 320px;
+  transform: translate(-50%, -100%);
+  margin-top: -20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: tooltipFadeIn 0.3s ease-out;
+  pointer-events: none; /* Prevent tooltip from interfering with mouse events */
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -90%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+}
+
+.tooltip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 12px;
+}
+
+.district-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.capital-badge {
+  background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(245, 87, 108, 0.4);
+}
+
+.district-description {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  opacity: 0.95;
+  font-weight: 400;
+}
+
+.destinations h4 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.destinations-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.destination-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.destination-item:last-child {
+  border-bottom: none;
+}
+
+.destination-item:hover {
+  padding-left: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 -8px;
+  padding-right: 8px;
+  border-radius: 8px;
+}
+
+.destination-icon {
+  margin-right: 10px;
+  font-size: 1rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .district-tooltip {
+    min-width: 240px;
+    max-width: 280px;
+    padding: 16px;
+  }
+  
+  .district-name {
+    font-size: 1.2rem;
+  }
+  
+  .district-description {
+    font-size: 0.9rem;
+  }
+}
